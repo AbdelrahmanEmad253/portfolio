@@ -1,26 +1,42 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProjectCard } from "./ProjectCard";
 import type { Project } from "@/data/projects";
 
+const SPEED = 0.012; // degrees per ms: a full turn in 30 s
+
 export function ProjectCarousel({ items, children }: { items: Project[]; children: ReactNode }) {
   const [on, setOn] = useState(false);
-  const [k, setK] = useState(0); // unbounded step counter so the ring never spins backwards
   const [paused, setPaused] = useState(false); // spins on its own until the cursor or keyboard focus lands on it
+  const [front, setFront] = useState(0);
+  const ring = useRef<HTMLDivElement>(null);
+  const turn = useRef(0); // degrees, unbounded so the ring never spins backwards
+  const n = items.length;
+  const step = 360 / n;
+
+  const apply = useCallback((spinning: boolean) => {
+    ring.current?.classList.toggle("spin", spinning); // "spin" = no CSS transition, we animate every frame
+    ring.current?.style.setProperty("--turn", String(turn.current));
+    setFront((((Math.round(turn.current / step) % n) + n) % n));
+  }, [n, step]);
+
   useEffect(() => {
     setOn(matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 1024px)").matches);
   }, []);
+
   useEffect(() => {
-    if (!on || paused) return;
-    const t = setInterval(() => setK((x) => x + 1), 2600);
-    return () => clearInterval(t);
-  }, [on, paused]);
+    if (!on) return;
+    if (paused) { turn.current = Math.round(turn.current / step) * step; apply(false); return; } // ease onto the nearest card
+    let raf = 0, last = performance.now();
+    const tick = (t: number) => { turn.current += (t - last) * SPEED; last = t; apply(true); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [on, paused, step, apply]);
+
   if (!on) return <>{children}</>;
-  const n = items.length;
-  const front = ((k % n) + n) % n;
-  const go = (d: number) => setK((x) => x + d);
+  const go = (d: number) => { turn.current = Math.round(turn.current / step) * step + d * step; apply(false); };
   const r = Math.round(160 / Math.tan(Math.PI / n) + 40); // px, computed in JS to avoid CSS tan() support issues
   return (
     <section
@@ -30,10 +46,10 @@ export function ProjectCarousel({ items, children }: { items: Project[]; childre
       onKeyDown={(e) => { if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); }}
     >
       <div className="cyl">
-        <div className="cyl-ring" style={{ "--n": n, "--r": `${r}px`, "--turn": (k * 360) / n } as React.CSSProperties}>
+        <div ref={ring} className="cyl-ring" style={{ "--n": n, "--r": `${r}px`, "--turn": 0 } as React.CSSProperties}>
           {items.map((p, i) => (
             <div key={p.slug} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}
-              inert={i !== front} className={`cyl-face ${i === front ? "front" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+              inert={paused && i !== front} className={`cyl-face ${i === front ? "front" : ""}`} style={{ "--i": i } as React.CSSProperties}>
               <ProjectCard p={p} className="h-full" />
             </div>
           ))}
