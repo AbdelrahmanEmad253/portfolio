@@ -8,9 +8,15 @@ import type { Project } from "@/data/projects";
 export function ProjectCarousel({ items, children }: { items: Project[]; children: ReactNode }) {
   const [on, setOn] = useState(false);
   const [k, setK] = useState(0); // unbounded step counter so the ring never spins backwards
+  const [paused, setPaused] = useState(false); // spins on its own until the cursor or keyboard focus lands on it
   useEffect(() => {
     setOn(matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 1024px)").matches);
   }, []);
+  useEffect(() => {
+    if (!on || paused) return;
+    const t = setInterval(() => setK((x) => x + 1), 2600);
+    return () => clearInterval(t);
+  }, [on, paused]);
   if (!on) return <>{children}</>;
   const n = items.length;
   const front = ((k % n) + n) % n;
@@ -19,6 +25,8 @@ export function ProjectCarousel({ items, children }: { items: Project[]; childre
   return (
     <section
       role="region" aria-roledescription="carousel" aria-label="Projects"
+      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onKeyDown={(e) => { if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); }}
     >
       <div className="cyl">
@@ -36,7 +44,7 @@ export function ProjectCarousel({ items, children }: { items: Project[]; childre
         <Link href="/projects" className="link text-sm">See all projects</Link>
         <button type="button" className="btn btn-ghost" aria-label="Next project" onClick={() => go(1)}><ChevronRight size={18} aria-hidden /></button>
       </div>
-      <p role="status" className="sr-only">{front + 1} of {n}: {items[front].title}</p>
+      <p role="status" aria-live={paused ? "polite" : "off"} className="sr-only">{front + 1} of {n}: {items[front].title}</p>
     </section>
   );
 }
