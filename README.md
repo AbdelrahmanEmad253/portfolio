@@ -6,8 +6,10 @@ Next.js 15 + Tailwind. Every page is static.
 All text lives in `src/data/`:
 - `site.ts`: name, links, roles
 - `projects.ts`: projects and consulting
-- `roadmap.ts`: AI Engineer roadmap
-- `founders.ts`: Founders roadmap (books by phase)
+- `ai-engineer.ts`, `data-scientist.ts`, `business.ts`: roadmap content only
+- `roadmap-types.ts`: types, shared rules and the validator
+
+Old /roadmap redirects to /ai-engineer.
 
 To update the resumes, replace the PDFs in `public/`.
 

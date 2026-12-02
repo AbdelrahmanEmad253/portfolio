@@ -16,8 +16,9 @@ export const site = {
 export const nav = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
-  { href: "/roadmap", label: "AI Roadmap" },
-  { href: "/founders", label: "Founders Roadmap" },
+  { href: "/ai-engineer", label: "AI Engineer" },
+  { href: "/data-scientist", label: "Data Scientist" },
+  { href: "/business", label: "Business" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -26,7 +27,7 @@ export const roles = [
     org: "Cycls",
     title: "AI Applied Engineer Intern",
     when: "Jul – Nov 2026",
-    line: "Built most of a Saudi-market HR agent and worked on the company's marketing agent (under NDA).",
+    line: "Led development of a Saudi-market HR agent and worked on the company's marketing agent (under NDA).",
   },
   {
     org: "BB Strategy",

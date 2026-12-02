@@ -19,7 +19,7 @@ export const projects: Project[] = [
     when: "2026",
     summary:
       "A conversational HR agent covering the employee lifecycle, from workforce planning and hiring to offboarding, built for Saudi labor rules.",
-    role: "Main builder. I wrote most of it, across the architecture, tools, business rules and tests.",
+    role: "Led development across the architecture, tools, business rules and tests.",
     points: [
       "Large tool catalog grouped by HR department behind a single agent entrypoint",
       "Human approval before any email is sent or money is committed; never invents candidate data",
@@ -59,7 +59,7 @@ export const projects: Project[] = [
       "AI mentor signals: sentiment plus cognitive load → burnout-risk flags for human follow-up",
       "LLM-generated daily insights for admins",
       "Secure architecture: Flutter → Supabase Edge Functions → FastAPI; Postgres with row-level security; server-side scoring",
-      "351-respondent market research study to validate the problem",
+      "351-record market research study (job posts, reviews, reports) to validate the problem",
     ],
     stack: ["Flutter", "FastAPI", "Supabase / PostgreSQL", "Claude API", "Gemini API", "Scrum"],
     link: "https://github.com/AbdelrahmanEmad253/LearNova",

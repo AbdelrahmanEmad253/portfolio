@@ -11,7 +11,7 @@ const kindIcon: Record<Project["kind"], LucideIcon> = {
 export function ProjectCard({ p, full = false, className = "" }: { p: Project; full?: boolean; className?: string }) {
   const Icon = kindIcon[p.kind];
   return (
-    <article className={`panel spot flex flex-col p-5 ${className}`}>
+    <article className={`panel spot reveal flex flex-col p-5 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="chip"><Icon size={12} aria-hidden />{p.kind}</span>
         <span className="muted text-xs">{p.when}</span>

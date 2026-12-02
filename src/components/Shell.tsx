@@ -14,11 +14,11 @@ export function Header() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--accent)] text-sm text-[var(--on-accent)]">{site.short}</span>
           <span className="hidden lg:inline">{site.name}</span>
         </Link>
-        <nav aria-label="Main" className="muted hidden min-w-0 flex-1 items-center gap-5 whitespace-nowrap px-1 py-1 text-sm md:flex">
+        <nav aria-label="Main" className="muted hidden min-w-0 flex-1 items-center gap-4 whitespace-nowrap px-1 py-1 text-sm md:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-[var(--fg)]">{n.label}</Link>
           ))}
-          <a href={site.resumeAI} className="btn btn-ghost !px-3 !py-1.5 text-[var(--fg)]"><FileText size={14} aria-hidden />Resume</a>
+          <a href={site.resumeAI} className="btn btn-ghost hidden !px-3 !py-1.5 text-[var(--fg)] lg:inline-flex"><FileText size={14} aria-hidden />Resume</a>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
           <CommandPalette />
