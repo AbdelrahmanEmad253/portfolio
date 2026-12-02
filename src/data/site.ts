@@ -4,7 +4,7 @@ export const site = {
   role: "AI Engineer",
   tagline: "I build AI agents that understand the business.",
   intro:
-    "AI engineer with a business-strategy background. I build tool-using LLM agents and the data pipelines behind them, co-founded a KSA strategy consultancy, and have taught Data & AI to 60+ working professionals.",
+    "AI engineer with a business-strategy background. I build tool-using LLM agents and the data pipelines behind them, work as a Business Growth Strategist at a KSA strategy consultancy, and have taught Data & AI to 60+ working professionals.",
   location: "Alexandria, Egypt · working with KSA / MENA",
   email: "abdelrahmanemad2530@gmail.com",
   linkedin: "https://www.linkedin.com/in/abdelrahmanelsheriff",
@@ -26,12 +26,12 @@ export const roles = [
     org: "Cycls",
     title: "AI Applied Engineer Intern",
     when: "Jul – Nov 2026",
-    line: "Built production LLM agents for the Saudi market (most of the HR agent; co-built the marketing agent). Solely built one agent's data pipeline.",
+    line: "Built most of a Saudi-market HR agent and worked on the company's marketing agent (under NDA).",
   },
   {
     org: "BB Strategy",
-    title: "Business Growth Strategist · Co-founder",
-    when: "2025 – Present",
+    title: "Business Growth Strategist",
+    when: "May 2025 – Present",
     line: "Strategy, pricing, market entry and growth engagements for KSA clients.",
   },
   {

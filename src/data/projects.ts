@@ -1,7 +1,7 @@
 export type Project = {
   slug: string;
   title: string;
-  kind: "Production · NDA" | "Team project" | "Research" | "Personal";
+  kind: "Industry · NDA" | "Team project" | "Research" | "Personal";
   when: string;
   summary: string;
   role: string;
@@ -15,7 +15,7 @@ export const projects: Project[] = [
   {
     slug: "hr-agent",
     title: "Saudi-market HR Agent",
-    kind: "Production · NDA",
+    kind: "Industry · NDA",
     when: "2026",
     summary:
       "A conversational HR agent covering the employee lifecycle, from workforce planning and hiring to offboarding, built for Saudi labor rules.",
@@ -30,21 +30,20 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "market-data-pipeline",
-    title: "Market-Data Pipeline for an AI Marketing Agent",
-    kind: "Production · NDA",
-    when: "2026",
+    slug: "argus-earth",
+    title: "Argus Earth (in progress)",
+    kind: "Team project",
+    when: "2026 – in progress",
     summary:
-      "The data layer behind a MENA marketing agent: public market size, trends, news, events, tenders and points-of-interest data collected, validated and served to the agent.",
-    role: "Sole builder of the pipeline; co-built the agent itself.",
+      "Open-source computer-vision layers built from public cameras and shown on a 3D globe: traffic, weather, search, fire and dark-ship detection.",
+    role: "Co-builder with Rowaina. My parts: search by description with a voice agent, ground-weather reading, fire confirmation, and AIS/dark-ship matching.",
     points: [
-      "One standalone collector per source, organized by marketing function (strategy, brand, content, paid, web, analytics)",
-      "Multi-million-row Parquet store queried by the agent through DuckDB",
-      "Resumable runs: checkpoints, lock files, atomic writes, test mode by default",
-      "Polite collection: jittered rate limits, stop-on-block, no login-wall circumvention",
-      "Cross-source validation between overlapping public datasets; an LLM-audited build-and-review loop",
+      "Computer-vision layers over public camera feeds",
+      "Search the globe by describing what you're looking for, by text or voice",
+      "Dark-ship detection by matching vessels against AIS data",
     ],
-    stack: ["Python 3.12", "uv", "DuckDB", "Parquet", "selectolax", "pytest"],
+    stack: ["Python", "YOLO", "DuckDB", "FastAPI", "JavaScript"],
+    link: "https://github.com/AbdelrahmanEmad253/argus-earth",
     featured: true,
   },
   {
@@ -68,7 +67,7 @@ export const projects: Project[] = [
   },
   {
     slug: "trigeminal",
-    title: "Trigeminal Neuralgia: LLM Extraction + ML",
+    title: "Trigeminal Neuralgia: LLM Extraction + ML (in progress)",
     kind: "Research",
     when: "2026",
     summary:
@@ -81,7 +80,6 @@ export const projects: Project[] = [
       "Grouped CV by paper, dummy baselines and a shuffled-label sanity check; offline test suites",
     ],
     stack: ["Python", "LLM APIs", "PubMed E-utilities", "scikit-learn", "pytest"],
-    link: "https://github.com/AbdelrahmanEmad253/trigeminal-neuralgia-llm-ml",
   },
   {
     slug: "techmarket",
@@ -128,7 +126,7 @@ export const projects: Project[] = [
 ];
 
 export const consulting = {
-  title: "Strategy & growth consulting at BB Strategy",
+  title: "Strategy & growth work at BB Strategy",
   points: [
     "Competitive intelligence across 15+ KSA IT-sector competitors to shape market-entry strategy",
     "ROI and pricing models aligned to defined ideal customer profiles",

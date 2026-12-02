@@ -9,8 +9,8 @@ const story: [string, string, LucideIcon][] = [
   ["The degree", "I studied at Alexandria University's Faculty of Science in the SIM program, a department built around games and UI/UX. I spent three years of it pulled toward data instead.", School],
   ["The books", "Before I had business experience, I had a reading list: 40+ books across 14 corners of business, from strategy to finance to HR. They gave me the language of business before I sat in a business room.", BookOpen],
   ["The data years", "Internships in ML and data science, then LearNova, where I led a team of four as Scrum Master and owned all of the data work and the documentation.", Database],
-  ["The business", "I co-founded BB Strategy (Build Bold), a strategy consultancy for KSA, where I do pricing, market entry and growth. It taught me to ask what a wrong answer costs before I pick a model.", Briefcase],
-  ["The AI engineering", "At a Saudi AI startup I built production LLM agents and the data pipelines they run on, and I taught Data and AI to 60+ working professionals.", Bot],
+  ["The business", "As a Business Growth Strategist at BB Strategy (Build Bold), a strategy consultancy for KSA, I work on pricing, market entry and growth. It taught me to ask what a wrong answer costs before I pick a model.", Briefcase],
+  ["The AI engineering", "At a Saudi AI startup I built most of an HR agent and worked on a marketing agent, and I taught Data and AI to 60+ working professionals.", Bot],
 ];
 
 export default function About() {

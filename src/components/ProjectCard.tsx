@@ -2,7 +2,7 @@ import { Briefcase, FlaskConical, Heart, Lightbulb, ExternalLink, type LucideIco
 import type { Project } from "@/data/projects";
 
 const kindIcon: Record<Project["kind"], LucideIcon> = {
-  "Production · NDA": Briefcase,
+  "Industry · NDA": Briefcase,
   "Team project": Lightbulb,
   Research: FlaskConical,
   Personal: Heart,

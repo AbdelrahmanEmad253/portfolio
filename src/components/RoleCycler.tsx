@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const roles = ["AI agents", "data pipelines", "applied ML", "growth strategy", "teaching Data & AI"];
+const roles = ["AI agents", "data pipelines", "applied ML", "growth strategy", "writing about Data & AI"];
 
 /* Cycles in every motion mode; CSS turns the entrance into a plain crossfade under reduced motion. */
 export function RoleCycler() {

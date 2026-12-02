@@ -80,7 +80,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 pt-24">
         <h2 className="display text-4xl sm:text-5xl">Selected work</h2>
-        <p className="muted mt-3 text-sm">Production work is under NDA, so it&apos;s described without client or product names.</p>
+        <p className="muted mt-3 text-sm">Industry work is under NDA, so it&apos;s described without client or product names.</p>
         <div className="mt-8">
           <ProjectGrid
             items={featured} bento
